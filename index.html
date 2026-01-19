@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Cherif - Personal Website</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+  :root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --dark-bg: #1a1a2e;
+    --card-bg: #ffffff;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><g fill="%23ffffff" fill-opacity="0.05"><path d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/></g></g></svg>');
+    z-index: -1;
+    opacity: 0.3;
+  }
+
+  .navbar {
+    background: rgba(26, 26, 46, 0.95) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    padding: 1rem 0;
+  }
+
+  .navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    margin: 0 0.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+  }
+
+  .nav-link:hover {
+    color: #fff !important;
+  }
+
+  .nav-link:hover::after {
+    width: 80%;
+  }
+
+  .main-container {
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+  }
+
+  .profile-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .profile-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  }
+
+  .profile-image-container {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .profile-image {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #fff;
+    box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
+    transition: transform 0.3s ease;
+  }
+
+  .profile-image:hover {
+    transform: scale(1.05);
+  }
+
+  h2 {
+    color: #1a1a2e;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 2rem;
+  }
+
+  .about-text {
+    color: #555;
+    line-height: 1.8;
+    font-size: 1.05rem;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+  }
+
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .social-btn {
+    padding: 0.75rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 2px solid;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .social-btn i {
+    font-size: 1.2rem;
+  }
+
+  .social-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    transition: left 0.3s ease;
+    z-index: -1;
+  }
+
+  .social-btn:hover::before {
+    left: 0;
+  }
+
+  .instagram-btn {
+    color: #E4405F;
+    border-color: #E4405F;
+    background: transparent;
+  }
+
+  .instagram-btn::before {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  }
+
+  .instagram-btn:hover {
+    color: green;
+    border-color: transparent;
+  }
+
+  .facebook-btn {
+    color: #1877F2;
+    border-color: #1877F2;
+    background: transparent;
+  }
+
+  .facebook-btn::before {
+    background: #1877F2;
+  }
+
+  .facebook-btn:hover {
+    color: green;
+    border-color: transparent;
+  }
+
+  @media (max-width: 768px) {
+    .navbar-nav {
+      flex-direction: column;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .profile-card {
+      padding: 2rem 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+    }
+
+    .social-links {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .social-btn {
+      width: 200px;
+      justify-content: center;
+    }
+  }
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container">
+<a class="navbar-brand" href="index.html">Ahmed Cherif</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarNav">
+<div class="navbar-nav ms-auto">
+<a class="nav-link" href="index.html">Home</a>
+<a class="nav-link" href="parcours.html">Academic</a>
+<a class="nav-link" href="competences.html">Skills</a>
+<a class="nav-link" href="experiences.html">Experience</a>
+<a class="nav-link" href="evenements.html">Events</a>
+<a class="nav-link" href="matieres.html">Courses</a>
+<a class="nav-link" href="passions.html">Passions</a>
+<a class="nav-link" href="quiz.html">Quiz</a>
+<a class="nav-link" href="contact.html">Contact</a>
+<a class="nav-link" href="temoignage.html">Testimonial</a>
+</div>
+</div>
+</div>
+</nav>
+
+<div class="main-container">
+<div class="profile-card">
+<div class="profile-image-container">
+<img src="images/profile.jpg" class="profile-image" alt="Ahmed Cherif Profile">
+</div>
+
+<h2>About Me</h2>
+<p class="about-text">
+I'm an IT Engineer and Account Manager with a real passion for making technology work for people and businesses. 
+With hands-on experience in Software Development, networking, systems engineering, and DevOps, I design, implement, and support solid IT solutions while acting as the main point of contact for clients. I love translating complex technical challenges into clear business value, building long-term trust, and ensuring projects are delivered on time and exceed expectations. 
+Tech-driven, client-focused, and always learning — that's how I approach every day.
+</p>
+
+<div class="social-links">
+<a href="https://www.instagram.com/ahmedcherif20/" target="_blank" class="social-btn instagram-btn">
+<i class="bi bi-instagram"></i> Instagram
+</a>
+<a href="https://www.facebook.com/ahmed.cherif.783249" target="_blank" class="social-btn facebook-btn">
+<i class="bi bi-facebook"></i> Facebook
+</a>
+</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
